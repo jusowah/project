@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -177,6 +178,70 @@
             font-size: 13px;
         }
 
+        /* CUSTOM POP-UP */
+        .popup-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            z-index: 1000;
+        }
+
+        .popup-box {
+            background: white;
+            width: 100%;
+            max-width: 350px;
+            padding: 25px;
+            border-radius: 14px;
+            text-align: center;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.2);
+            animation: popupShow 0.2s ease;
+        }
+
+        .popup-icon {
+            font-size: 40px;
+            margin-bottom: 12px;
+        }
+
+        .popup-box h3 {
+            color: #142d4e;
+            margin-bottom: 10px;
+        }
+
+        .popup-box p {
+            color: #666;
+            line-height: 1.5;
+            font-size: 14px;
+        }
+
+        .popup-box button {
+            width: 100%;
+            background: #2878c8;
+            color: white;
+            margin-top: 20px;
+        }
+
+        .popup-box.success button {
+            background: #16834a;
+        }
+
+        @keyframes popupShow {
+            from {
+                transform: scale(0.9);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
         @media (max-width: 650px) {
             .form-grid {
                 grid-template-columns: 1fr;
@@ -203,7 +268,6 @@
         <p>Monitor your appliance usage and estimate your electricity expenses.</p>
     </header>
 
-    <!-- ELECTRICITY RATE -->
     <div class="section">
         <h2>Electricity Rate</h2>
 
@@ -213,7 +277,6 @@
         </div>
     </div>
 
-    <!-- ADD APPLIANCE -->
     <div class="section">
         <h2>Add Appliance</h2>
 
@@ -239,7 +302,6 @@
         <button class="add-btn" onclick="addAppliance()">+ Add Appliance</button>
     </div>
 
-    <!-- APPLIANCE LIST -->
     <div class="section">
         <h2>Appliance List</h2>
 
@@ -266,7 +328,6 @@
         </button>
     </div>
 
-    <!-- SUMMARY -->
     <div class="section">
         <h2>Consumption Summary</h2>
 
@@ -290,7 +351,6 @@
         </div>
     </div>
 
-    <!-- HIGHEST CONSUMPTION -->
     <div class="section">
         <h2>Highest Consumption</h2>
 
@@ -305,33 +365,69 @@
 
 </div>
 
+
+<!-- CUSTOM POP-UP BOX -->
+<div class="popup-overlay" id="popupOverlay">
+    <div class="popup-box" id="popupBox">
+        <div class="popup-icon" id="popupIcon">✓</div>
+        <h3 id="popupTitle">Success!</h3>
+        <p id="popupMessage">Appliance successfully added.</p>
+        <button onclick="closePopup()">OK</button>
+    </div>
+</div>
+
+
 <script>
 
-    // Store all appliances
     let appliances = [];
 
-    // ADD APPLIANCE FUNCTION
+    // CUSTOM POP-UP FUNCTION
+    function showPopup(title, message, type) {
+
+        let overlay = document.getElementById("popupOverlay");
+        let box = document.getElementById("popupBox");
+
+        document.getElementById("popupTitle").textContent = title;
+        document.getElementById("popupMessage").textContent = message;
+
+        if (type === "success") {
+            document.getElementById("popupIcon").textContent = "✓";
+            box.className = "popup-box success";
+        } else {
+            document.getElementById("popupIcon").textContent = "!";
+            box.className = "popup-box";
+        }
+
+        overlay.style.display = "flex";
+    }
+
+    // CLOSE POP-UP FUNCTION
+    function closePopup() {
+        document.getElementById("popupOverlay").style.display = "none";
+    }
+
+    // ADD APPLIANCE
     function addAppliance() {
 
         let name = document.getElementById("applianceName").value.trim();
-        let wattage = Number(document.getElementById("wattage").value);
-        let hours = Number(document.getElementById("hours").value);
+        let wattageInput = document.getElementById("wattage").value;
+        let hoursInput = document.getElementById("hours").value;
 
-        if (name === "" ||
-            document.getElementById("wattage").value === "" ||
-            document.getElementById("hours").value === "") {
+        let wattage = Number(wattageInput);
+        let hours = Number(hoursInput);
 
-            alert("Please complete all appliance information.");
+        if (name === "" || wattageInput === "" || hoursInput === "") {
+            showPopup("Incomplete Information", "Please complete all appliance information.", "error");
             return;
         }
 
         if (!Number.isFinite(wattage) || wattage <= 0) {
-            alert("Please enter a valid wattage greater than zero.");
+            showPopup("Invalid Wattage", "Please enter a valid wattage greater than zero.", "error");
             return;
         }
 
         if (!Number.isFinite(hours) || hours < 0 || hours > 24) {
-            alert("Hours must be between 0 and 24.");
+            showPopup("Invalid Hours", "Hours must be between 0 and 24.", "error");
             return;
         }
 
@@ -349,9 +445,8 @@
 
         displayAppliances();
 
-        alert("Appliance successfully added!");
+        showPopup("Success!", "Appliance successfully added.", "success");
     }
-
 
     // DISPLAY APPLIANCES
     function displayAppliances() {
@@ -366,7 +461,6 @@
             return;
         }
 
-        // FOR LOOP: Display every appliance
         for (let i = 0; i < appliances.length; i++) {
 
             let row = `
@@ -381,20 +475,19 @@
         }
     }
 
-
-    // CALCULATE ELECTRICITY CONSUMPTION
+    // CALCULATE CONSUMPTION
     function calculateConsumption() {
 
         let rateInput = document.getElementById("rate").value;
         let rate = Number(rateInput);
 
         if (appliances.length === 0) {
-            alert("Please add at least one appliance first.");
+            showPopup("No Appliances", "Please add at least one appliance first.", "error");
             return;
         }
 
         if (rateInput === "" || !Number.isFinite(rate) || rate <= 0) {
-            alert("Please enter a valid electricity rate greater than zero.");
+            showPopup("Invalid Electricity Rate", "Please enter a valid electricity rate greater than zero.", "error");
             return;
         }
 
@@ -416,13 +509,9 @@
             dailyTotal += dailyKwh;
             monthlyTotal += monthlyKwh;
             monthlyCost += applianceCost;
-
-            table.rows[i].innerHTML += `
-                <td>${dailyKwh.toFixed(2)} kWh/day</td>
-            `;
         }
 
-        // WHILE LOOP: Find the appliance with the highest consumption
+        // WHILE LOOP: Find highest consumption
         let highestIndex = 0;
         let highestUsage = 0;
         let i = 0;
@@ -466,10 +555,11 @@
             <strong>Daily Consumption:</strong>
             ${highestUsage.toFixed(2)} kWh
         `;
+
+        showPopup("Calculation Complete!", "Your electricity consumption and estimated monthly cost have been calculated successfully.", "success");
     }
 
-
-    // SAFELY DISPLAY USER-ENTERED NAMES
+    // SAFELY DISPLAY APPLIANCE NAMES
     function escapeHTML(value) {
         return value.replace(/[&<>"']/g, function(character) {
             return {
