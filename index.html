@@ -1,5 +1,6 @@
 
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -21,6 +22,7 @@
         }
 
         .container {
+            width: 100%;
             max-width: 950px;
             margin: auto;
             padding: 20px;
@@ -62,6 +64,7 @@
             cursor: pointer;
             font-size: 15px;
             margin-top: 15px;
+            transition: opacity 0.2s;
         }
 
         button:hover {
@@ -130,6 +133,7 @@
             align-items: center;
             gap: 15px;
             margin-bottom: 20px;
+            flex-wrap: wrap;
         }
 
         .page-header h1 {
@@ -146,7 +150,7 @@
 
         .form-grid {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
+            grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 15px;
         }
 
@@ -154,6 +158,7 @@
             display: flex;
             flex-direction: column;
             gap: 7px;
+            min-width: 0;
         }
 
         label {
@@ -163,6 +168,7 @@
 
         input {
             width: 100%;
+            min-width: 0;
             padding: 12px;
             border: 1px solid #ccc;
             border-radius: 5px;
@@ -182,6 +188,7 @@
 
         .form-buttons button {
             flex: 1;
+            min-width: 140px;
         }
 
         .status {
@@ -195,25 +202,11 @@
 
         /* TABLE */
 
-        
-.table-container {
-    overflow-x: auto;
-    overflow-y: auto;
-    max-height: 350px;
-}
-
-table {
-    width: 100%;
-    border-collapse: collapse;
-    min-width: 570px;
-}
-
-thead th {
-    position: sticky;
-    top: 0;
-    z-index: 1;
-}
-
+        .table-container {
+            overflow-x: auto;
+            overflow-y: auto;
+            max-height: 350px;
+            border-radius: 5px;
         }
 
         table {
@@ -234,6 +227,12 @@ thead th {
             color: #17365d;
         }
 
+        thead th {
+            position: sticky;
+            top: 0;
+            z-index: 1;
+        }
+
         .empty {
             text-align: center;
             color: #777;
@@ -244,7 +243,7 @@ thead th {
 
         .summary-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 12px;
             margin-top: 18px;
         }
@@ -254,6 +253,7 @@ thead th {
             padding: 18px;
             border-radius: 6px;
             text-align: center;
+            min-width: 0;
         }
 
         .summary-card p {
@@ -265,6 +265,7 @@ thead th {
         .summary-card h3 {
             color: #17365d;
             font-size: 20px;
+            overflow-wrap: anywhere;
         }
 
         .highest-box {
@@ -272,6 +273,7 @@ thead th {
             padding: 18px;
             border-radius: 6px;
             line-height: 1.8;
+            overflow-wrap: anywhere;
         }
 
         footer {
@@ -317,9 +319,33 @@ thead th {
             width: 100%;
         }
 
+        /* TABLET */
+
+        @media (max-width: 768px) {
+
+            .container {
+                padding: 16px;
+            }
+
+            .section {
+                padding: 20px;
+            }
+
+            .summary-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        /* MOBILE */
+
         @media (max-width: 650px) {
+
             .container {
                 padding: 12px;
+            }
+
+            .section {
+                padding: 18px;
             }
 
             .form-grid {
@@ -332,6 +358,26 @@ thead th {
 
             .home-content h1 {
                 font-size: 30px;
+            }
+
+            .page-header {
+                gap: 10px;
+            }
+
+            .page-header h1 {
+                font-size: 22px;
+            }
+
+            .form-buttons {
+                flex-direction: column;
+            }
+
+            .form-buttons button {
+                width: 100%;
+            }
+
+            button {
+                min-height: 44px;
             }
         }
     </style>
@@ -842,6 +888,7 @@ thead th {
 
 </body>
 </html>
+
 
 
 
