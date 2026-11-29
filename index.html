@@ -195,8 +195,25 @@
 
         /* TABLE */
 
-        .table-container {
-            overflow-x: auto;
+        
+.table-container {
+    overflow-x: auto;
+    overflow-y: auto;
+    max-height: 350px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 570px;
+}
+
+thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
         }
 
         table {
