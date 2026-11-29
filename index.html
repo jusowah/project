@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -414,7 +415,7 @@
     <div class="page" id="list">
 
         <div class="page-header">
-            <button class="back-button" onclick="showPage('add')">
+            <button class="back-button" onclick="returnToAdding()">
                 ← Back
             </button>
 
@@ -570,6 +571,22 @@
     }
 
 
+    // RETURN TO ADD APPLIANCES
+
+    function returnToAdding() {
+
+        addingAppliances = true;
+
+        document.getElementById("addButton").disabled = false;
+        document.getElementById("doneButton").disabled = false;
+
+        document.getElementById("loopStatus").textContent =
+            "You can add more appliances. Your previous appliances are saved.";
+
+        showPage("add");
+    }
+
+
     // CUSTOM POPUP
 
     function showPopup(title, message) {
@@ -594,7 +611,7 @@
     function addAppliance() {
 
         if (!addingAppliances) {
-            showPopup("Entry Finished", "Please start a new appliance-entry session.");
+            showPopup("Adding Finished", "Return to the Add Appliances page to add more.");
             return;
         }
 
@@ -654,13 +671,13 @@
         document.getElementById("doneButton").disabled = true;
 
         document.getElementById("loopStatus").textContent =
-            "Appliance entry completed.";
+            "Appliance adding completed.";
 
         displayAppliances();
 
         showPage("list");
 
-        showPopup("Entry Completed", "You have finished adding appliances.");
+        showPopup("Appliances Added", "You can now review your appliances and calculate your electricity consumption.");
     }
 
 
@@ -808,5 +825,6 @@
 
 </body>
 </html>
+
 
 
