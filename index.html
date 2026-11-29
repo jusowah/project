@@ -1,9 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PowerWatch - Electricity Calculator</title>
+    <title>PowerWatch</title>
 
     <style>
         * {
@@ -14,45 +15,133 @@
         }
 
         body {
-            background: #f2f5f9;
+            background: #f4f6f8;
             color: #222;
-            padding: 20px;
         }
 
         .container {
-            max-width: 1000px;
+            max-width: 950px;
             margin: auto;
+            padding: 20px;
         }
 
-        header {
-            background: #142d4e;
-            color: white;
-            padding: 25px;
-            border-radius: 12px;
-            margin-bottom: 20px;
+        .page {
+            display: none;
         }
 
-        header h1 {
-            margin-bottom: 8px;
-        }
-
-        header p {
-            color: #d4e1f0;
+        .page.active {
+            display: block;
         }
 
         .section {
             background: white;
-            padding: 22px;
-            border-radius: 12px;
-            margin-bottom: 20px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            padding: 25px;
+            border-radius: 8px;
+            margin-top: 20px;
+            border: 1px solid #e1e5e9;
+        }
+
+        h1, h2 {
+            color: #17365d;
         }
 
         h2 {
-            font-size: 20px;
-            margin-bottom: 15px;
-            color: #142d4e;
+            font-size: 21px;
+            margin-bottom: 18px;
         }
+
+        p {
+            line-height: 1.6;
+        }
+
+        button {
+            padding: 12px 18px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 15px;
+            margin-top: 15px;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        button:disabled {
+            background: #aaa;
+            cursor: not-allowed;
+        }
+
+        .primary {
+            background: #245b96;
+            color: white;
+        }
+
+        .secondary {
+            background: #e6ebf1;
+            color: #17365d;
+        }
+
+        .success {
+            background: #267747;
+            color: white;
+        }
+
+        /* HOME PAGE */
+
+        #home {
+            min-height: 90vh;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #home.active {
+            display: flex;
+        }
+
+        .home-content {
+            text-align: center;
+            padding: 50px 20px;
+            width: 100%;
+        }
+
+        .home-content h1 {
+            font-size: 38px;
+            margin-bottom: 12px;
+        }
+
+        .home-content p {
+            color: #555;
+            max-width: 550px;
+            margin: auto;
+        }
+
+        .home-content .button {
+            padding: 13px 35px;
+            margin-top: 25px;
+        }
+
+        /* PAGE HEADER */
+
+        .page-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .page-header h1 {
+            font-size: 25px;
+        }
+
+        .back-button {
+            background: #e6ebf1;
+            color: #17365d;
+            margin-top: 0;
+        }
+
+        /* FORMS */
 
         .form-grid {
             display: grid;
@@ -67,84 +156,43 @@
         }
 
         label {
-            font-weight: bold;
             font-size: 14px;
+            font-weight: bold;
         }
 
         input {
             width: 100%;
             padding: 12px;
             border: 1px solid #ccc;
-            border-radius: 7px;
+            border-radius: 5px;
             font-size: 15px;
         }
 
         input:focus {
             outline: none;
-            border-color: #2878c8;
+            border-color: #245b96;
         }
 
-        button {
-            padding: 12px 18px;
-            border: none;
-            border-radius: 7px;
-            cursor: pointer;
-            font-size: 15px;
-            font-weight: bold;
-            margin-top: 15px;
+        .form-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
         }
 
-        .add-btn {
-            background: #2878c8;
-            color: white;
-            width: 100%;
+        .form-buttons button {
+            flex: 1;
         }
 
-        .done-btn {
-            background: #142d4e;
-            color: white;
-            width: 100%;
+        .status {
+            background: #edf2f7;
+            color: #17365d;
+            padding: 12px;
+            border-radius: 5px;
+            font-size: 14px;
+            margin-bottom: 18px;
         }
 
-        .calculate-btn {
-            background: #16834a;
-            color: white;
-            width: 100%;
-        }
-
-        button:hover {
-            opacity: 0.9;
-        }
-
-        button:disabled {
-            background: #aaa;
-            cursor: not-allowed;
-            opacity: 0.7;
-        }
-
-        .summary-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 12px;
-        }
-
-        .summary-card {
-            background: #edf4fc;
-            padding: 18px;
-            border-radius: 9px;
-            text-align: center;
-        }
-
-        .summary-card p {
-            font-size: 13px;
-            color: #555;
-            margin-bottom: 10px;
-        }
-
-        .summary-card h3 {
-            color: #142d4e;
-            font-size: 21px;
-        }
+        /* TABLE */
 
         .table-container {
             overflow-x: auto;
@@ -153,7 +201,7 @@
         table {
             width: 100%;
             border-collapse: collapse;
-            min-width: 600px;
+            min-width: 570px;
         }
 
         th, td {
@@ -164,48 +212,63 @@
         }
 
         th {
-            background: #edf4fc;
-            color: #142d4e;
-        }
-
-        .highest-box {
-            background: #eaf7ef;
-            padding: 18px;
-            border-radius: 9px;
-            line-height: 1.7;
+            background: #edf2f7;
+            color: #17365d;
         }
 
         .empty {
-            color: #777;
             text-align: center;
+            color: #777;
             padding: 20px;
         }
 
-        .loop-status {
-            background: #edf4fc;
-            padding: 12px;
-            border-radius: 7px;
-            font-size: 14px;
-            color: #142d4e;
-            margin-bottom: 15px;
+        /* SUMMARY */
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .summary-card {
+            background: #edf2f7;
+            padding: 18px;
+            border-radius: 6px;
+            text-align: center;
+        }
+
+        .summary-card p {
+            color: #555;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        .summary-card h3 {
+            color: #17365d;
+            font-size: 20px;
+        }
+
+        .highest-box {
+            background: #edf6ef;
+            padding: 18px;
+            border-radius: 6px;
+            line-height: 1.8;
         }
 
         footer {
             text-align: center;
             color: #777;
-            padding: 15px;
+            padding: 25px 10px;
             font-size: 13px;
         }
 
-        /* CUSTOM POP-UP */
+        /* CUSTOM POPUP */
 
         .popup-overlay {
             display: none;
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+            inset: 0;
             background: rgba(0, 0, 0, 0.5);
             justify-content: center;
             align-items: center;
@@ -216,53 +279,31 @@
         .popup-box {
             background: white;
             width: 100%;
-            max-width: 350px;
+            max-width: 340px;
             padding: 25px;
-            border-radius: 14px;
+            border-radius: 8px;
             text-align: center;
-            box-shadow: 0 5px 25px rgba(0,0,0,0.2);
-            animation: popupShow 0.2s ease;
-        }
-
-        .popup-icon {
-            font-size: 40px;
-            margin-bottom: 12px;
         }
 
         .popup-box h3 {
-            color: #142d4e;
+            color: #17365d;
             margin-bottom: 10px;
         }
 
         .popup-box p {
-            color: #666;
-            line-height: 1.5;
+            color: #555;
             font-size: 14px;
         }
 
         .popup-box button {
             width: 100%;
-            background: #2878c8;
-            color: white;
-            margin-top: 20px;
-        }
-
-        .popup-box.success button {
-            background: #16834a;
-        }
-
-        @keyframes popupShow {
-            from {
-                transform: scale(0.9);
-                opacity: 0;
-            }
-            to {
-                transform: scale(1);
-                opacity: 1;
-            }
         }
 
         @media (max-width: 650px) {
+            .container {
+                padding: 12px;
+            }
+
             .form-grid {
                 grid-template-columns: 1fr;
             }
@@ -271,8 +312,8 @@
                 grid-template-columns: 1fr;
             }
 
-            body {
-                padding: 12px;
+            .home-content h1 {
+                font-size: 30px;
             }
         }
     </style>
@@ -282,123 +323,187 @@
 
 <div class="container">
 
-    <header>
-        <h1>⚡ PowerWatch</h1>
-        <p>Electricity Consumption Calculator</p>
-        <p>Monitor your appliance usage and estimate your electricity expenses.</p>
-    </header>
+    <!-- PAGE 1: HOME -->
 
-    <!-- ELECTRICITY RATE -->
+    <div class="page active" id="home">
 
-    <div class="section">
-        <h2>Electricity Rate</h2>
+        <div class="home-content">
 
-        <div class="input-group">
-            <label for="rate">Electricity Rate (₱ per kWh)</label>
-            <input type="number" id="rate" placeholder="Example: 12" min="0" step="any">
+            <h1>PowerWatch</h1>
+
+            <p>Electricity Consumption Calculator</p>
+
+            <br>
+
+            <p>
+                Monitor your household appliances, calculate
+                electricity consumption, and estimate your
+                monthly electricity expenses.
+            </p>
+
+            <button class="button primary" onclick="startSystem()">
+                Start
+            </button>
+
         </div>
+
     </div>
 
-    <!-- ADD APPLIANCE -->
 
-    <div class="section">
-        <h2>Add Appliance</h2>
+    <!-- PAGE 2: ADD APPLIANCES -->
 
-        <div class="loop-status" id="loopStatus">
-            Appliance entry is open. You can add appliances.
+    <div class="page" id="add">
+
+        <div class="page-header">
+            <button class="back-button" onclick="showPage('home')">
+                ← Back
+            </button>
+
+            <h1>Add Appliances</h1>
         </div>
 
-        <div class="form-grid">
+        <div class="section">
+
+            <div class="status" id="loopStatus">
+                You can start adding your appliances.
+            </div>
+
+            <div class="form-grid">
+
+                <div class="input-group">
+                    <label for="applianceName">Appliance Name</label>
+                    <input type="text" id="applianceName"
+                           placeholder="Example: Electric Fan">
+                </div>
+
+                <div class="input-group">
+                    <label for="wattage">Wattage (W)</label>
+                    <input type="number" id="wattage"
+                           placeholder="Example: 60" min="0" step="any">
+                </div>
+
+                <div class="input-group">
+                    <label for="hours">Hours Used Per Day</label>
+                    <input type="number" id="hours"
+                           placeholder="Example: 8" min="0" max="24" step="any">
+                </div>
+
+            </div>
+
+            <div class="form-buttons">
+
+                <button class="button primary" id="addButton"
+                        onclick="addAppliance()">
+                    Add Appliance
+                </button>
+
+                <button class="button success" id="doneButton"
+                        onclick="finishAdding()">
+                    Done Adding
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- PAGE 3: APPLIANCE LIST AND CALCULATION -->
+
+    <div class="page" id="list">
+
+        <div class="page-header">
+            <button class="back-button" onclick="showPage('add')">
+                ← Back
+            </button>
+
+            <h1>Appliance List</h1>
+        </div>
+
+        <div class="section">
+
+            <div class="table-container">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Appliance</th>
+                            <th>Wattage</th>
+                            <th>Hours/Day</th>
+                            <th>Daily Consumption</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="applianceTable">
+                        <tr>
+                            <td colspan="4" class="empty">
+                                No appliances added yet.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+            </div>
+
+        </div>
+
+
+        <div class="section">
+
+            <h2>Calculate Consumption</h2>
 
             <div class="input-group">
-                <label for="applianceName">Appliance Name</label>
-                <input type="text" id="applianceName" placeholder="Example: Electric Fan">
+                <label for="rate">Electricity Rate (₱ per kWh)</label>
+                <input type="number" id="rate"
+                       placeholder="Example: 12" min="0" step="any">
             </div>
 
-            <div class="input-group">
-                <label for="wattage">Wattage (W)</label>
-                <input type="number" id="wattage" placeholder="Example: 60" min="0" step="any">
-            </div>
+            <button class="button success"
+                    id="calculateButton"
+                    onclick="calculateConsumption()">
+                Calculate
+            </button>
 
-            <div class="input-group">
-                <label for="hours">Hours Used Per Day</label>
-                <input type="number" id="hours" placeholder="Example: 8" min="0" max="24" step="any">
+        </div>
+
+
+        <div class="section">
+
+            <h2>Consumption Summary</h2>
+
+            <div class="summary-grid">
+
+                <div class="summary-card">
+                    <p>Daily Consumption</p>
+                    <h3 id="dailyTotal">0 kWh</h3>
+                </div>
+
+                <div class="summary-card">
+                    <p>Monthly Consumption</p>
+                    <h3 id="monthlyTotal">0 kWh</h3>
+                </div>
+
+                <div class="summary-card">
+                    <p>Estimated Monthly Cost</p>
+                    <h3 id="monthlyCost">₱0.00</h3>
+                </div>
+
             </div>
 
         </div>
 
-        <button class="add-btn" id="addButton" onclick="addAppliance()">
-            + Add Appliance
-        </button>
 
-        <button class="done-btn" id="doneButton" onclick="finishAdding()">
-            Done Adding Appliances
-        </button>
-    </div>
+        <div class="section">
 
-    <!-- APPLIANCE LIST -->
+            <h2>Highest Consumption</h2>
 
-    <div class="section">
-        <h2>Appliance List</h2>
-
-        <div class="table-container">
-            <table>
-                <thead>
-                    <tr>
-                        <th>Appliance</th>
-                        <th>Wattage</th>
-                        <th>Hours/Day</th>
-                        <th>Daily Consumption</th>
-                    </tr>
-                </thead>
-
-                <tbody id="applianceTable">
-                    <tr>
-                        <td colspan="4" class="empty">No appliances added yet.</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-
-        <button class="calculate-btn" id="calculateButton"
-                onclick="calculateConsumption()" disabled>
-            Calculate Consumption
-        </button>
-    </div>
-
-    <!-- SUMMARY -->
-
-    <div class="section">
-        <h2>Consumption Summary</h2>
-
-        <div class="summary-grid">
-
-            <div class="summary-card">
-                <p>Daily Consumption</p>
-                <h3 id="dailyTotal">0 kWh</h3>
-            </div>
-
-            <div class="summary-card">
-                <p>Monthly Consumption</p>
-                <h3 id="monthlyTotal">0 kWh</h3>
-            </div>
-
-            <div class="summary-card">
-                <p>Estimated Monthly Cost</p>
-                <h3 id="monthlyCost">₱0.00</h3>
+            <div class="highest-box" id="highestBox">
+                No calculation available yet.
             </div>
 
         </div>
-    </div>
 
-    <!-- HIGHEST CONSUMPTION -->
-
-    <div class="section">
-        <h2>Highest Consumption</h2>
-
-        <div class="highest-box" id="highestBox">
-            No calculation available yet.
-        </div>
     </div>
 
     <footer>
@@ -408,51 +513,78 @@
 </div>
 
 
-<!-- CUSTOM POP-UP -->
+<!-- CUSTOM POPUP -->
 
 <div class="popup-overlay" id="popupOverlay">
-    <div class="popup-box" id="popupBox">
-        <div class="popup-icon" id="popupIcon">✓</div>
+
+    <div class="popup-box">
+
         <h3 id="popupTitle">Success!</h3>
-        <p id="popupMessage">Appliance successfully added.</p>
-        <button onclick="closePopup()">OK</button>
+
+        <p id="popupMessage">
+            Appliance successfully added.
+        </p>
+
+        <button class="button primary" onclick="closePopup()">
+            OK
+        </button>
+
     </div>
+
 </div>
 
 
 <script>
 
     let appliances = [];
-
-    // WHILE LOOP CONTROL
-    let addingAppliances = true;
+    let addingAppliances = false;
 
 
-    // CUSTOM POP-UP FUNCTION
+    // PAGE NAVIGATION
 
-    function showPopup(title, message, type) {
+    function showPage(pageName) {
 
-        let overlay = document.getElementById("popupOverlay");
-        let box = document.getElementById("popupBox");
+        let pages = document.querySelectorAll(".page");
+
+        for (let i = 0; i < pages.length; i++) {
+            pages[i].classList.remove("active");
+        }
+
+        document.getElementById(pageName).classList.add("active");
+    }
+
+
+    // START SYSTEM
+
+    function startSystem() {
+
+        addingAppliances = true;
+
+        document.getElementById("addButton").disabled = false;
+        document.getElementById("doneButton").disabled = false;
+
+        document.getElementById("loopStatus").textContent =
+            "You can start adding your appliances.";
+
+        showPage("add");
+    }
+
+
+    // CUSTOM POPUP
+
+    function showPopup(title, message) {
 
         document.getElementById("popupTitle").textContent = title;
         document.getElementById("popupMessage").textContent = message;
 
-        if (type === "success") {
-            document.getElementById("popupIcon").textContent = "✓";
-            box.className = "popup-box success";
-        } else {
-            document.getElementById("popupIcon").textContent = "!";
-            box.className = "popup-box";
-        }
-
-        overlay.style.display = "flex";
+        document.getElementById("popupOverlay").style.display = "flex";
     }
 
 
-    // CLOSE POP-UP FUNCTION
+    // CLOSE POPUP
 
     function closePopup() {
+
         document.getElementById("popupOverlay").style.display = "none";
     }
 
@@ -462,11 +594,12 @@
     function addAppliance() {
 
         if (!addingAppliances) {
-            showPopup("Entry Finished", "You have already finished adding appliances.", "error");
+            showPopup("Entry Finished", "Please start a new appliance-entry session.");
             return;
         }
 
         let name = document.getElementById("applianceName").value.trim();
+
         let wattageInput = document.getElementById("wattage").value;
         let hoursInput = document.getElementById("hours").value;
 
@@ -474,17 +607,17 @@
         let hours = Number(hoursInput);
 
         if (name === "" || wattageInput === "" || hoursInput === "") {
-            showPopup("Incomplete Information", "Please complete all appliance information.", "error");
+            showPopup("Incomplete Information", "Please complete all appliance information.");
             return;
         }
 
         if (!Number.isFinite(wattage) || wattage <= 0) {
-            showPopup("Invalid Wattage", "Please enter a valid wattage greater than zero.", "error");
+            showPopup("Invalid Wattage", "Please enter a wattage greater than zero.");
             return;
         }
 
         if (!Number.isFinite(hours) || hours < 0 || hours > 24) {
-            showPopup("Invalid Hours", "Hours must be between 0 and 24.", "error");
+            showPopup("Invalid Hours", "Hours must be between 0 and 24.");
             return;
         }
 
@@ -502,7 +635,32 @@
 
         displayAppliances();
 
-        showPopup("Success!", "Appliance successfully added.", "success");
+        showPopup("Appliance Added", name + " was successfully added.");
+    }
+
+
+    // FINISH ADDING APPLIANCES
+
+    function finishAdding() {
+
+        if (appliances.length === 0) {
+            showPopup("No Appliances", "Please add at least one appliance first.");
+            return;
+        }
+
+        addingAppliances = false;
+
+        document.getElementById("addButton").disabled = true;
+        document.getElementById("doneButton").disabled = true;
+
+        document.getElementById("loopStatus").textContent =
+            "Appliance entry completed.";
+
+        displayAppliances();
+
+        showPage("list");
+
+        showPopup("Entry Completed", "You have finished adding appliances.");
     }
 
 
@@ -519,8 +677,6 @@
                 '<tr><td colspan="4" class="empty">No appliances added yet.</td></tr>';
             return;
         }
-
-        // FOR LOOP: Display every appliance
 
         for (let i = 0; i < appliances.length; i++) {
 
@@ -541,50 +697,25 @@
     }
 
 
-    // FINISH ADDING APPLIANCES
-
-    function finishAdding() {
-
-        if (appliances.length === 0) {
-            showPopup("No Appliances", "Please add at least one appliance before finishing.", "error");
-            return;
-        }
-
-        // Stop the WHILE loop
-
-        addingAppliances = false;
-
-        document.getElementById("addButton").disabled = true;
-        document.getElementById("doneButton").disabled = true;
-
-        document.getElementById("loopStatus").textContent =
-            "Appliance entry finished. You can now calculate consumption.";
-
-        document.getElementById("calculateButton").disabled = false;
-
-        showPopup("Entry Completed!", "You have finished adding appliances. You can now calculate your electricity consumption.", "success");
-    }
-
-
     // CALCULATE CONSUMPTION
 
     function calculateConsumption() {
 
-        let rateInput = document.getElementById("rate").value;
-        let rate = Number(rateInput);
-
         if (addingAppliances) {
-            showPopup("Finish Appliance Entry", "Please click Done Adding Appliances before calculating.", "error");
+            showPopup("Finish Adding", "Please finish adding your appliances first.");
             return;
         }
 
         if (appliances.length === 0) {
-            showPopup("No Appliances", "Please add at least one appliance first.", "error");
+            showPopup("No Appliances", "Please add at least one appliance.");
             return;
         }
 
+        let rateInput = document.getElementById("rate").value;
+        let rate = Number(rateInput);
+
         if (rateInput === "" || !Number.isFinite(rate) || rate <= 0) {
-            showPopup("Invalid Electricity Rate", "Please enter a valid electricity rate greater than zero.", "error");
+            showPopup("Invalid Electricity Rate", "Please enter a valid electricity rate greater than zero.");
             return;
         }
 
@@ -592,7 +723,7 @@
         let monthlyTotal = 0;
         let monthlyCost = 0;
 
-        // FOR LOOP: Calculate every appliance
+        // FOR LOOP: CALCULATE EACH APPLIANCE
 
         for (let i = 0; i < appliances.length; i++) {
 
@@ -600,6 +731,7 @@
                 (appliances[i].wattage * appliances[i].hours) / 1000;
 
             let monthlyKwh = dailyKwh * 30;
+
             let applianceCost = monthlyKwh * rate;
 
             dailyTotal += dailyKwh;
@@ -608,13 +740,11 @@
         }
 
 
-        // FIND HIGHEST CONSUMPTION
+        // WHILE LOOP: FIND HIGHEST CONSUMPTION
 
         let highestIndex = 0;
         let highestUsage = 0;
         let i = 0;
-
-        // WHILE LOOP: Check all appliances
 
         while (i < appliances.length) {
 
@@ -630,7 +760,7 @@
         }
 
 
-        // DISPLAY SUMMARY
+        // DISPLAY RESULTS
 
         document.getElementById("dailyTotal").textContent =
             dailyTotal.toFixed(2) + " kWh";
@@ -647,27 +777,22 @@
         let highest = appliances[highestIndex];
 
         document.getElementById("highestBox").innerHTML = `
-            <strong>Highest Consuming Appliance:</strong>
-            ${escapeHTML(highest.name)}<br>
-
-            <strong>Wattage:</strong>
-            ${highest.wattage} W<br>
-
-            <strong>Daily Usage:</strong>
-            ${highest.hours} hours<br>
-
-            <strong>Daily Consumption:</strong>
-            ${highestUsage.toFixed(2)} kWh
+            <strong>Appliance:</strong> ${escapeHTML(highest.name)}<br>
+            <strong>Wattage:</strong> ${highest.wattage} W<br>
+            <strong>Daily Usage:</strong> ${highest.hours} hours<br>
+            <strong>Daily Consumption:</strong> ${highestUsage.toFixed(2)} kWh
         `;
 
-        showPopup("Calculation Complete!", "Your electricity consumption and estimated monthly cost have been calculated successfully.", "success");
+        showPopup("Calculation Complete", "Your electricity consumption and estimated monthly cost have been calculated.");
     }
 
 
     // SAFELY DISPLAY APPLIANCE NAMES
 
     function escapeHTML(value) {
+
         return value.replace(/[&<>"']/g, function(character) {
+
             return {
                 "&": "&amp;",
                 "<": "&lt;",
@@ -675,6 +800,7 @@
                 '"': "&quot;",
                 "'": "&#39;"
             }[character];
+
         });
     }
 
@@ -682,4 +808,5 @@
 
 </body>
 </html>
+
 
